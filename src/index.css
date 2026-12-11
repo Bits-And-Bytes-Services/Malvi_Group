@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F4F0E8;
+  --color-ivory-soft: #FAF7F2;
+  --color-forest: #263F32;
+  --color-forest-light: #355645;
+  --color-sage: #A8B5A0;
+  --color-champagne: #B9A078;
+  --color-sand: #DED2BE;
+  --color-olive: #777F5C;
+  --color-olive-deep: #4F5D52;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F4F0E8;
+    color: #263F32;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F4F0E8;
+    color: #263F32;
+    font-size: 1.125rem; /* 18px base */
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #263F32;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: #B9A078;
+    color: #F4F0E8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #263F32;
+    outline-offset: 3px;
+  }
+}
+
+/* Double-bordered champagne architectural button */
+.common-bt {
+  display: inline-block;
+  border: 1px solid #B9A078;
+  color: #B9A078;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  position: relative;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.common-bt::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  border: 1px solid #B9A078;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+
+.common-bt-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  position: relative;
+  z-index: 1;
+  background-color: #FFFFFF;
+  color: #263F32;
+  overflow: hidden;
+  transition: color 0.45s ease;
+}
+
+.common-bt-inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #B9A078;
+  transition: width 0.55s cubic-bezier(0.645, 0.045, 0.355, 1);
+  z-index: -1;
+}
+
+.common-bt:hover::before {
+  border-color: #263F32;
+}
+
+.common-bt:hover .common-bt-inner {
+  color: #FAF7F2;
+}
+
+.common-bt:hover .common-bt-inner::before {
+  width: 100%;
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F0E8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A8B5A0;
+  border-radius: 9999px;
+  border: 2px solid #F4F0E8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777F5C;
+}
+
+/* Subtle architectural image zoom & scroll-velocity motion blur */
+:root {
+  --scroll-blur: 0px;
+}
+
+.motion-blur-media {
+  filter: blur(var(--scroll-blur));
+  will-change: filter, transform;
+  transition: filter 0.14s ease-out;
+}
+
+.arch-image-wrap {
+  overflow: hidden;
+}
+
+.arch-image-wrap img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-image-wrap:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-blur-media {
+    filter: none !important;
+    transition: none;
+  }
+  .arch-image-wrap img {
+    transition: none;
+  }
+  .arch-image-wrap:hover img {
+    transform: none;
+  }
+}
