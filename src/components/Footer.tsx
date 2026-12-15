@@ -93,11 +93,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-4">
           {/* Brand Column */}
           <div className="footer-content-stagger md:col-span-4">
-            <Link to="/" className="inline-flex items-center overflow-hidden">
+            <Link to="/" className="inline-flex items-center">
               <img
-                src="/images/malavi-logo.jpg"
+                src="/images/malavi-logo.png"
                 alt="Malavi Group"
-                className="h-20 md:h-24 w-auto object-contain mix-blend-multiply scale-[1.06]"
+                className="h-20 md:h-24 w-auto object-contain"
               />
             </Link>
 

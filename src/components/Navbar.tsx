@@ -47,13 +47,13 @@ export default function Navbar({ onOpenMenu, variant = 'solid' }: NavbarProps) {
         {/* Top-left Brand Logo */}
         <Link
           to="/"
-          className="inline-flex items-center overflow-hidden focus-visible:outline-forest"
+          className="inline-flex items-center focus-visible:outline-forest"
           aria-label="Malavi Group Home"
         >
           <img
-            src="/images/malavi-logo.jpg"
+            src="/images/malavi-logo.png"
             alt="Malavi Group"
-            className="h-14 md:h-16 w-auto object-contain mix-blend-multiply scale-[1.06]"
+            className="h-14 md:h-16 w-auto object-contain"
           />
         </Link>
 

@@ -26,7 +26,7 @@ import {
   CORE_VALUES,
   type PortfolioCategory,
 } from '../data/siteData';
-import InteractiveMap from '../components/InteractiveMap';
+import LocationExplorer from '../components/LocationExplorer';
 import ContactSection from '../components/ContactSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -844,8 +844,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. EXPLORE OUR LOCATIONS — INTERACTIVE 3D TERRAIN MAP */}
-      <InteractiveMap />
+      {/* 5. EXPLORE OUR LOCATIONS — BOTANICAL NASHIK MAP */}
+      <LocationExplorer />
 
       {/* 6. OUR APPROACH (Split with Horizontal Timeline + Full-Bleed Curved Right Image) */}
       <section id="approach" className="reveal-section relative bg-ivory border-y border-sand overflow-hidden mb-10 md:mb-16">

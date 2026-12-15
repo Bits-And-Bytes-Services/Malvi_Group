@@ -166,13 +166,11 @@ export default function FullScreenMenu({ isOpen, onClose }: FullScreenMenuProps)
       <div className="w-full lg:w-[45%] flex flex-col justify-between px-6 sm:px-10 md:px-14 py-8 md:py-10 bg-ivory border-r border-sand min-h-screen lg:min-h-0 lg:overflow-y-auto">
         {/* Top Bar: Logo + Crisp Close Control */}
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-sand/70">
-          <div className="overflow-hidden">
-            <img
-              src="/images/malavi-logo.jpg"
-              alt="Malavi Group"
-              className="h-14 md:h-16 w-auto object-contain mix-blend-multiply scale-[1.06]"
-            />
-          </div>
+          <img
+            src="/images/malavi-logo.png"
+            alt="Malavi Group"
+            className="h-14 md:h-16 w-auto object-contain"
+          />
 
           <button
             type="button"
