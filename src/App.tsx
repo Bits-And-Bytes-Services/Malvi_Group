@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -17,11 +17,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  // Scroll to top on route changes
+  // Scroll to top on route changes (reset both Lenis internal scroll state and native window scroll)
   useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
     ScrollTrigger.refresh();
   }, [location.pathname]);
@@ -38,6 +42,7 @@ function AppShell() {
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
     });
+    lenisRef.current = lenis;
 
     lenis.on('scroll', (e: { velocity: number }) => {
       ScrollTrigger.update();
@@ -53,6 +58,7 @@ function AppShell() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      lenisRef.current = null;
       gsap.ticker.remove(raf);
       document.documentElement.style.setProperty('--scroll-blur', '0px');
       lenis.destroy();
