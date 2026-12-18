@@ -46,6 +46,8 @@ export interface PortfolioItem {
   overview: string;
   scopeNote: string;
   reraNote?: string;
+  brochurePdf?: string;
+  brochureTitle?: string;
   image: string;
   imageAlt: string;
   highlights: string[];
@@ -262,6 +264,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     scopeNote:
       'Visual imagery shown is an architectural reference. Project specifications, unit areas, and exact RERA registration IDs are pending official upload.',
     reraNote: 'Developed as per RERA rules — exact RERA registration number to be updated.',
+    brochurePdf: "/Malvi's Varad Shaman.pdf",
+    brochureTitle: "Malvi's Varad Shaman — Project Brochure",
     image: '/images/vertical-builders.jpg',
     imageAlt: 'Architectural visual reference for Varad Shaman Apt',
     highlights: [
@@ -288,6 +292,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     scopeNote:
       'Visual imagery shown is an architectural reference. Detailed project write-up, floor plans, and RERA registration number are pending upload.',
     reraNote: 'Developed as per RERA rules — exact RERA registration number to be updated.',
+    brochurePdf: '/Varad Brochure_2025.pdf',
+    brochureTitle: 'Varad Sudhakar Apartment — Brochure 2025',
     image: '/images/brand-intro.jpg',
     imageAlt: 'Architectural visual reference for Varad Sudhakar Apartment',
     highlights: [

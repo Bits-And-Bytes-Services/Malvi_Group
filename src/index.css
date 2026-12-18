@@ -3,13 +3,13 @@
 @theme {
   --color-ivory: #F4F0E8;
   --color-ivory-soft: #FAF7F2;
-  --color-forest: #263F32;
-  --color-forest-light: #355645;
+  --color-forest: #7A5638;
+  --color-forest-light: #946B49;
   --color-sage: #A8B5A0;
   --color-champagne: #B9A078;
   --color-sand: #DED2BE;
-  --color-olive: #777F5C;
-  --color-olive-deep: #4F5D52;
+  --color-olive: #8A6F58;
+  --color-olive-deep: #6E5440;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -18,7 +18,7 @@
 @layer base {
   html {
     background-color: #F4F0E8;
-    color: #263F32;
+    color: #4D3624;
     font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     scroll-behavior: smooth;
@@ -28,7 +28,7 @@
 
   body {
     background-color: #F4F0E8;
-    color: #263F32;
+    color: #4D3624;
     font-size: 1.125rem; /* 18px base */
     line-height: 1.7;
     overflow-x: hidden;
@@ -36,7 +36,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: "Cormorant Garamond", Georgia, serif;
-    color: #263F32;
+    color: #4D3624;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.015em;
@@ -172,4 +172,30 @@
   .arch-image-wrap:hover img {
     transform: none;
   }
+}
+
+/* Proper Warm Walnut / Mocha Brown text shades */
+.text-forest {
+  color: #4D3624 !important;
+}
+.text-forest\/90 {
+  color: rgba(77, 54, 36, 0.9) !important;
+}
+.text-forest\/85 {
+  color: rgba(77, 54, 36, 0.85) !important;
+}
+.text-forest\/80 {
+  color: rgba(77, 54, 36, 0.8) !important;
+}
+.text-forest\/75 {
+  color: rgba(77, 54, 36, 0.75) !important;
+}
+.text-olive-deep {
+  color: #6E5440 !important;
+}
+.text-olive {
+  color: #8A6F58 !important;
+}
+.hover\:text-forest:hover {
+  color: #4D3624 !important;
 }

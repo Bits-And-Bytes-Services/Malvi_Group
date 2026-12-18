@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import {
@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PORTFOLIO_ITEMS, SITE_META, VERTICALS } from '../data/siteData';
+import BrochureModal from '../components/BrochureModal';
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -29,6 +30,7 @@ export default function ProjectDetailPage() {
 
   const relatedProjects = PORTFOLIO_ITEMS.filter((p) => p.id !== project.id).slice(0, 2);
   const pageRef = useRef<HTMLDivElement | null>(null);
+  const [brochureOpen, setBrochureOpen] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,13 +236,14 @@ export default function ProjectDetailPage() {
 
             <div className="mt-8 pt-6 border-t border-ivory/15 flex flex-col gap-3">
               {project.category === 'Developments' && (
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-champagne text-ivory hover:bg-champagne/90 transition-colors text-[15.5px] font-medium"
+                <button
+                  type="button"
+                  onClick={() => setBrochureOpen(true)}
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-champagne text-ivory hover:bg-champagne/90 transition-colors text-[15.5px] font-medium cursor-pointer"
                 >
                   <FileDown className="w-4 h-4" />
                   <span>Request Brochure (PDF)</span>
-                </Link>
+                </button>
               )}
 
               <Link
@@ -321,6 +324,12 @@ export default function ProjectDetailPage() {
           </div>
         </section>
       </div>
+
+      <BrochureModal
+        isOpen={brochureOpen}
+        onClose={() => setBrochureOpen(false)}
+        initialProject={project}
+      />
     </div>
   );
 }

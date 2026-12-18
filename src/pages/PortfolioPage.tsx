@@ -78,7 +78,7 @@ const Leaves = ({ className, flip }: { className: string; flip?: boolean }) => (
     style={flip ? { transform: 'scaleX(-1)' } : undefined}
     aria-hidden="true"
   >
-    <path d="M10 118 C 30 80, 60 50, 112 18" stroke="rgba(169, 184, 146, 0.35)" strokeWidth="1.4" />
+    <path d="M10 118 C 30 80, 60 50, 112 18" stroke="rgba(212, 184, 122, 0.34)" strokeWidth="1.4" />
     {[
       [28, 92, -30],
       [44, 74, -50],
@@ -89,7 +89,7 @@ const Leaves = ({ className, flip }: { className: string; flip?: boolean }) => (
       <path
         key={i}
         d="M0 0 C 8 -8, 20 -8, 26 0 C 20 8, 8 8, 0 0 Z"
-        fill="rgba(143, 162, 118, 0.28)"
+        fill="rgba(185, 160, 120, 0.26)"
         transform={`translate(${x} ${y}) rotate(${r})`}
       />
     ))}
@@ -102,7 +102,7 @@ const Leaves = ({ className, flip }: { className: string; flip?: boolean }) => (
       <path
         key={`b${i}`}
         d="M0 0 C 8 -8, 20 -8, 26 0 C 20 8, 8 8, 0 0 Z"
-        fill="rgba(116, 134, 94, 0.24)"
+        fill="rgba(148, 121, 88, 0.22)"
         transform={`translate(${x} ${y}) rotate(${r})`}
       />
     ))}

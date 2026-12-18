@@ -503,7 +503,7 @@ export default function HomePage() {
 
           {/* Expand-on-Hover Editorial Gallery (larsen66/image-gallery style) */}
           <div
-            className="flex flex-col lg:flex-row gap-5 lg:h-[550px]"
+            className="flex flex-col lg:flex-row gap-5 lg:h-[580px]"
             onMouseLeave={() => setHoveredVerticalId(null)}
           >
             {VERTICALS.map((vertical) => {
@@ -521,9 +521,9 @@ export default function HomePage() {
                   tabIndex={0}
                   className={`vertical-card group relative overflow-hidden border border-sand bg-ivory-soft shadow-sm transition-[flex] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col lg:flex-row ${
                     isExpanded
-                      ? 'lg:flex-[2.8]'
+                      ? 'lg:flex-[3]'
                       : isAnyHovered
-                      ? 'lg:flex-[0.85]'
+                      ? 'lg:flex-[0.8]'
                       : 'lg:flex-1'
                   }`}
                 >
@@ -531,7 +531,7 @@ export default function HomePage() {
                   <div
                     className={`relative overflow-hidden shrink-0 transition-[width,height] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isExpanded
-                        ? 'h-[260px] lg:h-full w-full lg:w-[45%]'
+                        ? 'h-[250px] lg:h-full w-full lg:w-[42%]'
                         : 'h-[320px] lg:h-full w-full'
                     }`}
                   >
@@ -541,22 +541,42 @@ export default function HomePage() {
                       className="motion-blur-media w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
-                    {/* Resting State Overlay: Image + Number + Heading only */}
+                    {/* Resting State Overlay: Image + Number + Heading + Quick Enquire */}
                     <div
-                      className={`absolute inset-0 flex flex-col justify-end p-7 transition-opacity duration-400 ${
+                      className={`absolute inset-0 flex flex-col justify-between p-5 sm:p-6 transition-opacity duration-400 ${
                         isExpanded ? 'lg:opacity-0 lg:pointer-events-none' : 'opacity-100'
                       }`}
                       style={{
                         background:
-                          'linear-gradient(180deg, rgba(38,63,50,0.04) 40%, rgba(38,63,50,0.88) 100%)',
+                          'linear-gradient(180deg, rgba(24,43,32,0.45) 0%, rgba(38,63,50,0.06) 38%, rgba(24,43,32,0.92) 100%)',
                       }}
                     >
-                      <span className="font-serif text-[20px] font-semibold text-champagne mb-1">
-                        {vertical.number}
-                      </span>
-                      <h3 className="font-serif text-[30px] sm:text-[34px] text-ivory uppercase leading-[1.08]">
-                        {vertical.title}
-                      </h3>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-serif text-[20px] font-semibold text-champagne drop-shadow-xs">
+                          {vertical.number}
+                        </span>
+                        <Link
+                          to={`/contact?vertical=${vertical.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className={`px-3.5 py-1.5 rounded-full bg-ivory/95 backdrop-blur-sm text-forest hover:bg-champagne hover:text-ivory transition-colors text-[11.5px] font-semibold uppercase tracking-[0.12em] shadow-xs ${
+                            isAnyHovered && !isExpanded ? 'lg:hidden' : 'inline-flex'
+                          }`}
+                        >
+                          Enquire
+                        </Link>
+                      </div>
+
+                      <div>
+                        <h3
+                          className={`font-serif text-ivory uppercase leading-[1.08] transition-all duration-300 ${
+                            isAnyHovered && !isExpanded
+                              ? 'text-[22px] xl:text-[25px]'
+                              : 'text-[28px] sm:text-[32px]'
+                          }`}
+                        >
+                          {vertical.title}
+                        </h3>
+                      </div>
                     </div>
                   </div>
 
@@ -564,69 +584,73 @@ export default function HomePage() {
                   <div
                     className={`flex flex-col justify-between bg-ivory-soft transition-[width,opacity,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
                       isExpanded
-                        ? 'opacity-100 p-6 sm:p-8 lg:w-[55%]'
+                        ? 'opacity-100 p-5 sm:p-7 lg:w-[58%]'
                         : 'max-h-0 lg:max-h-none lg:w-0 opacity-0 p-0 pointer-events-none'
                     }`}
                   >
                     <div className="min-w-[280px]">
-                      <div className="flex items-center justify-between gap-4 mb-3">
-                        <span className="font-serif text-[24px] font-semibold text-forest border-b-2 border-champagne pb-0.5">
-                          {vertical.number}
+                      <div className="flex items-center justify-between gap-4 mb-2.5">
+                        <span className="font-serif text-[20px] font-semibold text-forest border-b-2 border-champagne pb-0.5">
+                          Division {vertical.number}
                         </span>
 
                         <Link
                           to={`/${vertical.id}`}
                           onClick={(e) => e.stopPropagation()}
                           aria-label={vertical.ctaLabel}
-                          className="w-12 h-12 rounded-full bg-forest text-ivory hover:bg-champagne transition-colors flex items-center justify-center shrink-0"
+                          className="w-10 h-10 rounded-full bg-forest text-ivory hover:bg-champagne transition-colors flex items-center justify-center shrink-0"
                         >
-                          <ArrowRight className="w-5 h-5" />
+                          <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
 
-                      <h3 className="font-serif text-[32px] sm:text-[38px] text-forest uppercase leading-[1.04]">
+                      <h3 className="font-serif text-[28px] sm:text-[34px] text-forest uppercase leading-[1.04]">
                         {vertical.title}
                       </h3>
 
-                      <p className="font-sans text-[15px] uppercase tracking-[0.14em] text-champagne font-semibold mt-2">
+                      <p className="font-sans text-[13px] uppercase tracking-[0.13em] text-champagne font-semibold mt-1.5">
                         {vertical.tagline}
                       </p>
 
                       {/* 3-Column Spec / Capability Strip */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-sand border-y border-sand my-4 py-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-sand border-y border-sand my-3.5 py-2.5">
                         {vertical.highlights.slice(0, 3).map((item, hIdx) => (
                           <div
                             key={item}
-                            className="py-2 sm:py-0 sm:px-3 first:sm:pl-0 last:sm:pr-0"
+                            className="py-1.5 sm:py-0 sm:px-3 first:sm:pl-0 last:sm:pr-0"
                           >
-                            <span className="font-sans text-[13px] uppercase tracking-[0.12em] text-olive-deep block mb-0.5">
+                            <span className="font-sans text-[11.5px] uppercase tracking-[0.12em] text-olive-deep block mb-0.5">
                               Focus 0{hIdx + 1}
                             </span>
-                            <p className="font-sans text-[15px] font-semibold text-forest leading-snug">
+                            <p className="font-sans text-[14px] font-semibold text-forest leading-snug">
                               {item}
                             </p>
                           </div>
                         ))}
                       </div>
 
-                      <p className="font-sans text-[17px] text-forest/85 leading-relaxed">
+                      <p className="font-sans text-[15.5px] text-forest/85 leading-relaxed">
                         {vertical.summary}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-2 flex flex-wrap items-center justify-between gap-3 min-w-[280px]">
+                    <div className="mt-4 pt-3 border-t border-sand/70 flex flex-wrap sm:flex-nowrap items-center gap-2.5 min-w-[280px]">
                       <Link
                         to={`/${vertical.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-3 px-6 py-3.5 bg-forest text-ivory hover:bg-forest-light transition-colors text-[15px] font-semibold uppercase tracking-[0.14em]"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-forest text-ivory hover:bg-forest-light transition-colors text-[12.5px] font-semibold uppercase tracking-[0.11em] whitespace-nowrap"
                       >
                         <span>{vertical.ctaLabel}</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
 
-                      <span className="font-sans text-[14px] uppercase tracking-[0.14em] text-olive-deep">
-                        Division {vertical.number}
-                      </span>
+                      <Link
+                        to={`/contact?vertical=${vertical.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-champagne bg-ivory text-forest hover:bg-champagne hover:text-ivory transition-colors text-[12.5px] font-semibold uppercase tracking-[0.11em] whitespace-nowrap"
+                      >
+                        <span>Enquire Now</span>
+                      </Link>
                     </div>
                   </div>
                 </article>

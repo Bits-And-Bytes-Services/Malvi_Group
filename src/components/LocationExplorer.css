@@ -27,7 +27,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  color: #294638;
+  color: #5c4838;
   position: relative;
   z-index: 2;
 }
@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #5c6654;
+  color: #7d6753;
 }
 
 .eyebrow-dot {
@@ -60,16 +60,16 @@
   line-height: 0.96;
   letter-spacing: -1.5px;
   margin: 26px 0 16px;
-  color: #263f32;
+  color: #5c4838;
 }
 
 .location-intro h2 span {
-  color: #777f5c;
+  color: #947c66;
   font-style: italic;
 }
 
 .location-description {
-  color: #556154;
+  color: #7d6753;
   font-size: 15px;
   line-height: 1.78;
   max-width: 390px;
@@ -97,10 +97,10 @@
 }
 
 .explore-button {
-  background: #263f32;
+  background: #7a5638;
   color: #f4f0e8;
-  border: 1px solid #263f32;
-  box-shadow: 0 10px 22px rgba(38, 63, 50, 0.18);
+  border: 1px solid #7a5638;
+  box-shadow: 0 10px 22px rgba(122, 86, 56, 0.24);
 }
 
 .explore-button .btn-arrow {
@@ -108,7 +108,8 @@
 }
 
 .explore-button:hover {
-  background: #355645;
+  background: #946b49;
+  border-color: #946b49;
   transform: translateY(-2px);
 }
 
@@ -118,7 +119,7 @@
 
 .reset-button {
   background: rgba(255, 255, 255, 0.65);
-  color: #4f5d52;
+  color: #4a3525;
   border: 1px solid #d5ccb8;
 }
 
@@ -137,7 +138,7 @@
 .location-chip {
   border: 1px solid #d6ceb9;
   background: rgba(255, 255, 255, 0.55);
-  color: #485649;
+  color: #4a3525;
   border-radius: 30px;
   padding: 7px 13px;
   cursor: pointer;
@@ -161,9 +162,9 @@
 }
 
 .location-chip.active {
-  background: #263f32;
+  background: #7a5638;
   color: #f4f0e8;
-  border-color: #263f32;
+  border-color: #7a5638;
   font-weight: 600;
 }
 
@@ -185,14 +186,14 @@
   font-family: "Cormorant Garamond", serif;
   font-size: 32px;
   font-weight: 600;
-  color: #263f32;
+  color: #4a3525;
   line-height: 1;
   white-space: nowrap;
 }
 
 .counter-total {
   font-size: 17px;
-  color: #8c9282;
+  color: #8c7766;
   font-weight: 400;
 }
 
@@ -204,7 +205,7 @@
 }
 
 .counter-label {
-  color: #6b7462;
+  color: #6b5342;
   font-size: 10px;
   letter-spacing: 1.8px;
   font-weight: 600;
@@ -309,7 +310,7 @@
   position: absolute;
   top: -8px;
   right: -4px;
-  background: #263f32;
+  background: #7a5638;
   color: #f4f0e8;
   border: 1.5px solid #ffffff;
   border-radius: 999px;
@@ -317,7 +318,7 @@
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  box-shadow: 0 3px 10px rgba(24, 43, 32, 0.3);
+  box-shadow: 0 3px 10px rgba(92, 72, 56, 0.25);
   transition: all 0.22s ease;
 }
 
@@ -429,7 +430,7 @@
 }
 
 .detail-nav-btn:hover {
-  background: #263f32;
+  background: #7a5638;
   color: #f4f0e8;
 }
 
@@ -456,7 +457,7 @@
 }
 
 .detail-stop-pill {
-  background: #263f32;
+  background: #7a5638;
   color: #f4f0e8;
   font-size: 9px;
   font-weight: 700;
@@ -471,11 +472,11 @@
   font-size: 26px;
   line-height: 1.08;
   margin: 0 0 8px;
-  color: #263f32;
+  color: #4a3525;
 }
 
 .map-detail-card p {
-  color: #556154;
+  color: #6b5342;
   font-size: 12.5px;
   line-height: 1.65;
   margin-bottom: 12px;
@@ -486,7 +487,7 @@
   align-items: center;
   gap: 7px;
   font-size: 11px;
-  color: #6b7462;
+  color: #7e6552;
   margin-bottom: 14px;
 }
 
@@ -495,7 +496,7 @@
 }
 
 .map-detail-card a {
-  color: #263f32;
+  color: #4a3525;
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 600;
@@ -508,7 +509,7 @@
 }
 
 .map-detail-card a:hover {
-  color: #466854;
+  color: #7e6552;
 }
 
 /* RESPONSIVE */
